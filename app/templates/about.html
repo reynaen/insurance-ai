@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% block title %}Tentang{% endblock %}
+
+{% block content %}
+<div class="page-hero">
+    <h1>Tentang Proyek</h1>
+    <p>UTS Praktikum Kecerdasan Buatan — Prediksi Biaya Asuransi Kesehatan</p>
+</div>
+
+<div class="container">
+    <div class="about-grid">
+        <div class="card">
+            <h2 class="card-title">Informasi Proyek</h2>
+            <div class="info-list">
+                <div class="info-row">
+                    <span class="info-key">Mata Kuliah</span>
+                    <span class="info-val">Praktikum Kecerdasan Buatan</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-key">Semester</span>
+                    <span class="info-val">4 (Genap) 2025/2026</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-key">Topik</span>
+                    <span class="info-val">Prediksi Biaya Asuransi Kesehatan</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-key">Dataset</span>
+                    <span class="info-val">Medical Cost Personal Dataset (Kaggle)</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-key">Lisensi Dataset</span>
+                    <span class="info-val">CC0: Public Domain</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2 class="card-title">Tech Stack</h2>
+            <div class="stack-grid">
+                <div class="stack-item">
+                    <span class="stack-icon">🐍</span>
+                    <span>Python 3.12</span>
+                </div>
+                <div class="stack-item">
+                    <span class="stack-icon">🌶️</span>
+                    <span>Flask</span>
+                </div>
+                <div class="stack-item">
+                    <span class="stack-icon">🤖</span>
+                    <span>TensorFlow / Keras</span>
+                </div>
+                <div class="stack-item">
+                    <span class="stack-icon">📊</span>
+                    <span>scikit-learn</span>
+                </div>
+                <div class="stack-item">
+                    <span class="stack-icon">🔢</span>
+                    <span>NumPy / Pandas</span>
+                </div>
+                <div class="stack-item">
+                    <span class="stack-icon">📈</span>
+                    <span>Chart.js</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2 class="card-title">Alur Metodologi</h2>
+            <div class="flow-steps">
+                <div class="flow-step">
+                    <div class="step-num">1</div>
+                    <div class="step-text">
+                        <strong>Eksplorasi Data (EDA)</strong>
+                        <p>Analisis distribusi, korelasi, outlier, dan statistik deskriptif</p>
+                    </div>
+                </div>
+                <div class="flow-step">
+                    <div class="step-num">2</div>
+                    <div class="step-text">
+                        <strong>Preprocessing</strong>
+                        <p>Label encoding, StandardScaler, train/val/test split (70:15:15)</p>
+                    </div>
+                </div>
+                <div class="flow-step">
+                    <div class="step-num">3</div>
+                    <div class="step-text">
+                        <strong>Pelatihan 5 Model ML</strong>
+                        <p>LR, ANN, RNN/LSTM, K-Means, Backpropagation</p>
+                    </div>
+                </div>
+                <div class="flow-step">
+                    <div class="step-num">4</div>
+                    <div class="step-text">
+                        <strong>Evaluasi & Komparasi</strong>
+                        <p>MAE, RMSE, R², MAPE, Silhouette Score</p>
+                    </div>
+                </div>
+                <div class="flow-step">
+                    <div class="step-num">5</div>
+                    <div class="step-text">
+                        <strong>Deploy Aplikasi Web</strong>
+                        <p>Flask backend + frontend responsif dengan prediksi real-time</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2 class="card-title">Referensi</h2>
+            <ol class="ref-list">
+                <li>Choi, B. G., et al. (2020). Machine learning in medicine. Korean Circulation Journal.</li>
+                <li>Hochreiter, S. & Schmidhuber, J. (1997). Long short-term memory. Neural Computation.</li>
+                <li>MacQueen, J. (1967). Some methods for classification. Berkeley Symposium.</li>
+                <li>Pedregosa, F., et al. (2011). Scikit-learn: Machine learning in Python. JMLR.</li>
+                <li>Rumelhart, D. E., et al. (1986). Learning representations by back-propagating errors. Nature.</li>
+                <li>Abadi, M., et al. (2016). TensorFlow: A system for large-scale ML. OSDI.</li>
+                <li>Lantz, B. (2013). Machine Learning with R. Packt Publishing.</li>
+                <li>Géron, A. (2019). Hands-On Machine Learning. O'Reilly.</li>
+            </ol>
+        </div>
+    </div>
+</div>
+{% endblock %}

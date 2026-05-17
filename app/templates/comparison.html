@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% block title %}Komparasi Model{% endblock %}
+
+{% block content %}
+<div class="page-hero">
+    <h1>Perbandingan Performa Model</h1>
+    <p>Analisis komparatif 5 algoritma Machine Learning berdasarkan metrik evaluasi</p>
+</div>
+
+<div class="container">
+    <!-- Metrics Table -->
+    <div class="card mb-6">
+        <h2 class="card-title">Tabel Metrik Evaluasi</h2>
+        <div class="table-wrap">
+            <table class="metrics-table">
+                <thead>
+                    <tr>
+                        <th>Model</th>
+                        <th>MAE ↓</th>
+                        <th>RMSE ↓</th>
+                        <th>R² Score ↑</th>
+                        <th>MAPE ↓</th>
+                        <th>Tipe</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for m in metrics %}
+                    <tr class="{% if m.name == 'RNN/LSTM' %}best-row{% endif %}">
+                        <td>
+                            <span class="model-name-badge" style="background: {{ {'Linear Regression':'#1e3a5f','ANN':'#2e1a47','RNN/LSTM':'#14352a','K-Means':'#3d2a00','Backpropagation':'#3d1a1a'}[m.name] }}; color: {{ {'Linear Regression':'#38bdf8','ANN':'#a78bfa','RNN/LSTM':'#34d399','K-Means':'#f59e0b','Backpropagation':'#f87171'}[m.name] }}">
+                                {{ m.name }}
+                            </span>
+                            {% if m.name == 'RNN/LSTM' %}<span class="best-badge">★ Terbaik</span>{% endif %}
+                        </td>
+                        <td>{{ m.MAE if m.MAE != 'N/A' else '—' }}</td>
+                        <td>{{ m.RMSE if m.RMSE != 'N/A' else '—' }}</td>
+                        <td>
+                            {% if m.R2 != 'N/A' %}
+                            <div class="r2-bar-wrap">
+                                <div class="r2-bar" style="width: {{ (m.R2 * 100)|int }}%"></div>
+                                <span>{{ m.R2 }}</span>
+                            </div>
+                            {% else %}—{% endif %}
+                        </td>
+                        <td>{{ m.MAPE if m.MAPE != 'N/A' else '—' }}{% if m.MAPE != 'N/A' %}%{% endif %}</td>
+                        <td>
+                            {% if m.name == 'K-Means' %}
+                                <span class="type-badge cat">Unsupervised</span>
+                            {% else %}
+                                <span class="type-badge num">Supervised</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="charts-grid">
+        <div class="card">
+            <h3 class="card-title">MAE Comparison</h3>
+            <canvas id="maeChart" height="250"></canvas>
+        </div>
+        <div class="card">
+            <h3 class="card-title">RMSE Comparison</h3>
+            <canvas id="rmseChart" height="250"></canvas>
+        </div>
+        <div class="card">
+            <h3 class="card-title">R² Score</h3>
+            <canvas id="r2Chart" height="250"></canvas>
+        </div>
+    </div>
+
+    <!-- Loss Curves -->
+    <div class="card mt-6">
+        <h2 class="card-title">Training Loss Curves</h2>
+        <div class="tab-nav">
+            <button class="tab-btn active" data-tab="ann">ANN</button>
+            <button class="tab-btn" data-tab="rnn">RNN/LSTM</button>
+            <button class="tab-btn" data-tab="bp">Backpropagation</button>
+        </div>
+        <div class="tab-content">
+            <canvas id="lossChart" height="200"></canvas>
+        </div>
+    </div>
+
+    <!-- Comparison image -->
+    <div class="card mt-6">
+        <h2 class="card-title">Perbandingan Visual</h2>
+        <img src="{{ url_for('static', filename='plots/comparison.png') }}" alt="Model Comparison" style="width:100%;border-radius:8px;">
+    </div>
+
+    <!-- Analysis -->
+    <div class="card mt-6">
+        <h2 class="card-title">Analisis & Kesimpulan</h2>
+        <div class="analysis-grid">
+            <div class="analysis-item">
+                <div class="analysis-icon" style="color:#34d399">🏆</div>
+                <h4>Model Terbaik: RNN/LSTM</h4>
+                <p>Mencapai R² = 0.8786 dengan MAE = $2,644, menunjukkan kemampuan terbaik dalam menangkap pola kompleks pada data tabular melalui arsitektur LSTM.</p>
+            </div>
+            <div class="analysis-item">
+                <div class="analysis-icon" style="color:#38bdf8">📊</div>
+                <h4>Linear Regression sebagai Baseline</h4>
+                <p>R² = 0.7826 tetap menjadi baseline yang solid, namun gagal menangkap hubungan non-linier antara BMI, usia, dan biaya pada perokok.</p>
+            </div>
+            <div class="analysis-item">
+                <div class="analysis-icon" style="color:#a78bfa">⚡</div>
+                <h4>ANN vs RNN/LSTM</h4>
+                <p>ANN (R²=0.8645) sedikit di bawah RNN. Keduanya jauh melampaui Linear Regression, membuktikan perlunya model non-linier untuk dataset ini.</p>
+            </div>
+            <div class="analysis-item">
+                <div class="analysis-icon" style="color:#f59e0b">🔵</div>
+                <h4>K-Means: Segmentasi 3 Cluster</h4>
+                <p>Berhasil mengidentifikasi 3 segmen risiko: rendah, menengah, dan tinggi (terutama perokok dengan BMI tinggi). Silhouette = 0.2085.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const METRICS_DATA = {{ metrics_json|safe }};
+</script>
+<script src="{{ url_for('static', filename='js/comparison.js') }}"></script>
+{% endblock %}

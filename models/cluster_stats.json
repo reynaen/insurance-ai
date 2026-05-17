@@ -1,0 +1,1 @@
+[{"cluster": 0, "count": 517, "avg_charges": 8087.2, "avg_age": 39.1, "avg_bmi": 30.8, "smoker_pct": 0.0}, {"cluster": 1, "count": 547, "avg_charges": 8762.3, "avg_age": 39.7, "avg_bmi": 30.5, "smoker_pct": 0.0}, {"cluster": 2, "count": 274, "avg_charges": 32050.23, "avg_age": 38.5, "avg_bmi": 30.7, "smoker_pct": 100.0}]

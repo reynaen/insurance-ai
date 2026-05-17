@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+{% block title %}Beranda{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-bg">
+        <div class="grid-overlay"></div>
+    </div>
+    <div class="hero-content">
+        <div class="hero-badge">5 Algoritma Machine Learning</div>
+        <h1 class="hero-title">Prediksi Biaya<br><span class="gradient-text">Asuransi Kesehatan</span></h1>
+        <p class="hero-desc">Analisis komparatif menggunakan Linear Regression, ANN, RNN/LSTM, K-Means Clustering, dan Backpropagation manual untuk memprediksi premi asuransi secara akurat.</p>
+        <div class="hero-actions">
+            <a href="/predict" class="btn btn-primary">Mulai Prediksi →</a>
+            <a href="/comparison" class="btn btn-outline">Lihat Komparasi</a>
+        </div>
+    </div>
+    <div class="hero-visual">
+        <div class="stat-card floating" style="--delay:0s; top:10%; right:5%">
+            <div class="stat-label">Best Model</div>
+            <div class="stat-value">RNN/LSTM</div>
+            <div class="stat-sub">R² = 0.8786</div>
+        </div>
+        <div class="stat-card floating" style="--delay:0.5s; top:45%; right:2%">
+            <div class="stat-label">Dataset</div>
+            <div class="stat-value">1,338</div>
+            <div class="stat-sub">Records</div>
+        </div>
+        <div class="stat-card floating" style="--delay:1s; top:75%; right:8%">
+            <div class="stat-label">Algoritma</div>
+            <div class="stat-value">5</div>
+            <div class="stat-sub">ML Models</div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2>5 Algoritma ML yang Digunakan</h2>
+            <p>Setiap model memberikan perspektif unik dalam memprediksi biaya asuransi</p>
+        </div>
+        <div class="algo-grid">
+            <div class="algo-card" data-color="#38bdf8">
+                <div class="algo-num">01</div>
+                <div class="algo-icon">📈</div>
+                <h3>Linear Regression</h3>
+                <p>Model baseline yang memodelkan hubungan linier antara fitur dan biaya asuransi.</p>
+                <div class="algo-metrics">
+                    <span class="metric-pill">MAE: 4,174</span>
+                    <span class="metric-pill">R²: 0.7826</span>
+                </div>
+            </div>
+            <div class="algo-card" data-color="#a78bfa">
+                <div class="algo-num">02</div>
+                <div class="algo-icon">🧠</div>
+                <h3>Artificial Neural Network</h3>
+                <p>Jaringan saraf tiruan multilayer (128→64→32→1) dengan dropout dan batch normalization.</p>
+                <div class="algo-metrics">
+                    <span class="metric-pill">MAE: 2,536</span>
+                    <span class="metric-pill">R²: 0.8645</span>
+                </div>
+            </div>
+            <div class="algo-card" data-color="#34d399">
+                <div class="algo-num">03</div>
+                <div class="algo-icon">🔄</div>
+                <h3>RNN / LSTM</h3>
+                <p>Long Short-Term Memory network untuk menangkap pola sekuensial dalam data tabular.</p>
+                <div class="algo-metrics">
+                    <span class="metric-pill">MAE: 2,644</span>
+                    <span class="metric-pill">R²: 0.8786</span>
+                </div>
+            </div>
+            <div class="algo-card" data-color="#f59e0b">
+                <div class="algo-num">04</div>
+                <div class="algo-icon">🔵</div>
+                <h3>K-Means Clustering</h3>
+                <p>Segmentasi unsupervised untuk menemukan kelompok pemegang polis yang serupa (K=3).</p>
+                <div class="algo-metrics">
+                    <span class="metric-pill">K = 3</span>
+                    <span class="metric-pill">Silhouette: 0.2085</span>
+                </div>
+            </div>
+            <div class="algo-card" data-color="#f87171">
+                <div class="algo-num">05</div>
+                <div class="algo-icon">⚙️</div>
+                <h3>Backpropagation</h3>
+                <p>Implementasi manual algoritma backpropagation menggunakan NumPy murni (tanpa framework).</p>
+                <div class="algo-metrics">
+                    <span class="metric-pill">MAE: 2,974</span>
+                    <span class="metric-pill">R²: 0.8363</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-dark">
+    <div class="container">
+        <div class="section-header">
+            <h2>Tentang Dataset</h2>
+            <p>Medical Cost Personal Dataset — Kaggle</p>
+        </div>
+        <div class="dataset-grid">
+            <div class="dataset-stat">
+                <div class="ds-num">1,338</div>
+                <div class="ds-label">Total Baris Data</div>
+            </div>
+            <div class="dataset-stat">
+                <div class="ds-num">7</div>
+                <div class="ds-label">Fitur</div>
+            </div>
+            <div class="dataset-stat">
+                <div class="ds-num">$13,270</div>
+                <div class="ds-label">Rata-rata Biaya</div>
+            </div>
+            <div class="dataset-stat">
+                <div class="ds-num">0</div>
+                <div class="ds-label">Missing Values</div>
+            </div>
+        </div>
+        <div class="feature-table-wrap">
+            <table class="feature-table">
+                <thead>
+                    <tr>
+                        <th>Fitur</th>
+                        <th>Tipe</th>
+                        <th>Deskripsi</th>
+                        <th>Range</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>age</td><td><span class="type-badge num">Numerik</span></td><td>Usia pemegang polis</td><td>18 – 64</td></tr>
+                    <tr><td>sex</td><td><span class="type-badge cat">Kategorikal</span></td><td>Jenis kelamin</td><td>male / female</td></tr>
+                    <tr><td>bmi</td><td><span class="type-badge num">Numerik</span></td><td>Body Mass Index</td><td>15.96 – 53.13</td></tr>
+                    <tr><td>children</td><td><span class="type-badge num">Numerik</span></td><td>Jumlah tanggungan</td><td>0 – 5</td></tr>
+                    <tr><td>smoker</td><td><span class="type-badge cat">Kategorikal</span></td><td>Status perokok</td><td>yes / no</td></tr>
+                    <tr><td>region</td><td><span class="type-badge cat">Kategorikal</span></td><td>Wilayah AS</td><td>4 region</td></tr>
+                    <tr><td><strong>charges</strong></td><td><span class="type-badge target">Target</span></td><td>Biaya asuransi (USD)</td><td>1,121 – 63,770</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="eda-wrap">
+            <div class="section-header">
+                <h2>Exploratory Data Analysis</h2>
+                <p>Visualisasi distribusi dan korelasi antar fitur dataset</p>
+            </div>
+            <div class="eda-img-wrap">
+                <img src="{{ url_for('static', filename='plots/eda.png') }}" alt="EDA Plots" class="eda-img">
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

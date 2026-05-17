@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% block title %}Prediksi{% endblock %}
+
+{% block content %}
+<div class="page-hero">
+    <h1>Prediksi Biaya Asuransi</h1>
+    <p>Masukkan data profil untuk mendapatkan estimasi biaya dari 5 model ML sekaligus</p>
+</div>
+
+<div class="container">
+    <div class="predict-layout">
+        <!-- Input Form -->
+        <div class="form-card">
+            <h2 class="form-title">Data Profil</h2>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Usia</label>
+                    <div class="input-wrap">
+                        <input type="number" id="age" min="18" max="64" value="35" class="form-input">
+                        <span class="input-unit">tahun</span>
+                    </div>
+                    <input type="range" id="age_slider" min="18" max="64" value="35" class="slider">
+                </div>
+
+                <div class="form-group">
+                    <label>Jenis Kelamin</label>
+                    <div class="toggle-group">
+                        <button class="toggle-btn active" data-field="sex" data-value="male">♂ Laki-laki</button>
+                        <button class="toggle-btn" data-field="sex" data-value="female">♀ Perempuan</button>
+                    </div>
+                    <input type="hidden" id="sex" value="male">
+                </div>
+
+                <div class="form-group">
+                    <label>BMI <span class="label-hint">(Body Mass Index)</span></label>
+                    <div class="input-wrap">
+                        <input type="number" id="bmi" min="10" max="60" step="0.1" value="28.5" class="form-input">
+                        <span class="input-unit">kg/m²</span>
+                    </div>
+                    <input type="range" id="bmi_slider" min="10" max="60" step="0.1" value="28.5" class="slider">
+                    <div class="bmi-indicator" id="bmiIndicator">Normal</div>
+                </div>
+
+                <div class="form-group">
+                    <label>Jumlah Tanggungan</label>
+                    <div class="counter-wrap">
+                        <button class="counter-btn" id="childMinus">−</button>
+                        <span class="counter-val" id="childrenVal">0</span>
+                        <button class="counter-btn" id="childPlus">+</button>
+                        <input type="hidden" id="children" value="0">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Status Perokok</label>
+                    <div class="toggle-group">
+                        <button class="toggle-btn" data-field="smoker" data-value="yes">🚬 Perokok</button>
+                        <button class="toggle-btn active" data-field="smoker" data-value="no">✔ Non-Perokok</button>
+                    </div>
+                    <input type="hidden" id="smoker" value="no">
+                </div>
+
+                <div class="form-group">
+                    <label>Wilayah</label>
+                    <div class="region-grid">
+                        <button class="region-btn active" data-value="southwest">Southwest</button>
+                        <button class="region-btn" data-value="southeast">Southeast</button>
+                        <button class="region-btn" data-value="northwest">Northwest</button>
+                        <button class="region-btn" data-value="northeast">Northeast</button>
+                    </div>
+                    <input type="hidden" id="region" value="southwest">
+                </div>
+            </div>
+
+            <button class="btn btn-primary btn-full" id="predictBtn">
+                <span id="btnText">Prediksi Sekarang</span>
+                <span id="btnLoader" class="loader" style="display:none"></span>
+            </button>
+        </div>
+
+        <!-- Results -->
+        <div class="results-panel" id="resultsPanel">
+            <div class="results-placeholder" id="resultsPlaceholder">
+                <div class="placeholder-icon">🔮</div>
+                <p>Hasil prediksi akan muncul di sini</p>
+            </div>
+
+            <div class="results-content" id="resultsContent" style="display:none">
+                <h2 class="results-title">Hasil Prediksi</h2>
+
+                <!-- Ensemble result -->
+                <div class="ensemble-card">
+                    <div class="ensemble-label">Ensemble (Rata-rata)</div>
+                    <div class="ensemble-value" id="ensembleVal">$0</div>
+                    <div class="ensemble-sub">Rata-rata dari 4 model prediktif</div>
+                </div>
+
+                <!-- Model results -->
+                <div class="model-results" id="modelResults"></div>
+
+                <!-- Cluster info -->
+                <div class="cluster-card">
+                    <h3>Segmen Cluster K-Means</h3>
+                    <div class="cluster-body" id="clusterBody"></div>
+                </div>
+
+                <!-- Chart -->
+                <div class="chart-wrap">
+                    <canvas id="predictionChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/predict.js') }}"></script>
+{% endblock %}

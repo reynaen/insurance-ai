@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}K-Means Clustering{% endblock %}
+
+{% block content %}
+<div class="page-hero">
+    <h1>Analisis K-Means Clustering</h1>
+    <p>Segmentasi pemegang polis asuransi menjadi {{ k }} cluster berdasarkan profil risiko</p>
+</div>
+
+<div class="container">
+    <div class="cluster-overview">
+        <div class="card">
+            <h2 class="card-title">Distribusi Cluster</h2>
+            <canvas id="clusterDonut" height="280"></canvas>
+        </div>
+        <div class="card">
+            <h2 class="card-title">Profil Setiap Cluster</h2>
+            <div class="cluster-cards">
+                {% for cs in cluster_stats %}
+                <div class="cluster-profile" style="border-color: {{ ['#38bdf8','#a78bfa','#34d399'][loop.index0 % 3] }}">
+                    <div class="cp-header" style="color: {{ ['#38bdf8','#a78bfa','#34d399'][loop.index0 % 3] }}">
+                        Cluster {{ cs.cluster }}
+                        <span class="cp-count">{{ cs.count }} data</span>
+                    </div>
+                    <div class="cp-stats">
+                        <div class="cp-stat">
+                            <span class="cp-val">${{ "{:,.0f}".format(cs.avg_charges) }}</span>
+                            <span class="cp-key">Avg Charges</span>
+                        </div>
+                        <div class="cp-stat">
+                            <span class="cp-val">{{ cs.avg_age }}</span>
+                            <span class="cp-key">Avg Age</span>
+                        </div>
+                        <div class="cp-stat">
+                            <span class="cp-val">{{ cs.avg_bmi }}</span>
+                            <span class="cp-key">Avg BMI</span>
+                        </div>
+                        <div class="cp-stat">
+                            <span class="cp-val">{{ cs.smoker_pct }}%</span>
+                            <span class="cp-key">Perokok</span>
+                        </div>
+                    </div>
+                    <div class="cp-risk">
+                        {% if cs.smoker_pct > 50 or cs.avg_charges > 20000 %}
+                        <span class="risk-badge high">⚠ Risiko Tinggi</span>
+                        {% elif cs.avg_charges > 10000 %}
+                        <span class="risk-badge medium">⚡ Risiko Sedang</span>
+                        {% else %}
+                        <span class="risk-badge low">✔ Risiko Rendah</span>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <div class="card mt-6">
+        <h2 class="card-title">Visualisasi Cluster</h2>
+        <img src="{{ url_for('static', filename='plots/kmeans.png') }}" alt="K-Means Clustering" style="width:100%;border-radius:8px;">
+    </div>
+
+    <div class="card mt-6">
+        <h2 class="card-title">Perbandingan Metrik Cluster</h2>
+        <canvas id="clusterBarChart" height="200"></canvas>
+    </div>
+
+    <div class="card mt-6">
+        <h2 class="card-title">Interpretasi Cluster</h2>
+        <div class="analysis-grid">
+            {% for cs in cluster_stats %}
+            <div class="analysis-item">
+                <div class="analysis-icon" style="color: {{ ['#38bdf8','#a78bfa','#34d399'][loop.index0 % 3] }}">
+                    {% if cs.smoker_pct > 50 %}⚠{% elif cs.avg_charges > 10000 %}⚡{% else %}✅{% endif %}
+                </div>
+                <h4>Cluster {{ cs.cluster }}: 
+                    {% if cs.smoker_pct > 50 %}"Perokok Berisiko Tinggi"
+                    {% elif cs.avg_charges > 10000 %}"Menengah"
+                    {% else %}"Non-Perokok Sehat"
+                    {% endif %}
+                </h4>
+                <p>
+                    {{ cs.count }} individu | Avg Charges: ${{ "{:,.0f}".format(cs.avg_charges) }} |
+                    {{ cs.smoker_pct }}% perokok | Avg BMI: {{ cs.avg_bmi }}
+                </p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const CLUSTER_DATA = {{ cluster_stats_json|safe }};
+</script>
+<script src="{{ url_for('static', filename='js/clustering.js') }}"></script>
+{% endblock %}
