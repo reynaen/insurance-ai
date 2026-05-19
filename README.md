@@ -51,7 +51,7 @@ insurance-app/
 ├── data/
 │   └── insurance.csv          # Dataset (1,338 records)
 ├── models/                    # Trained models (.keras, .pkl)
-├── notebooks/                 # Jupyter Notebook EDA & Training
+├── docs/                      # PDF Jurnal
 ├── app/
 │   ├── static/
 │   │   ├── css/style.css
@@ -104,10 +104,10 @@ gunicorn app:app --bind 0.0.0.0:$PORT
 
 ## 🔗 Links
 
-- **Demo Aplikasi**: https://insureai.my.id *(deploy setelah submission)*
+- **Demo Aplikasi**: https://www.prediksi-asuransi-reyna.my.id/
 - **Repository GitHub**: https://github.com/reynaen/insurance-ai
-- **Video YouTube**: https://youtube.com/... *(upload setelah submission)*
-- **Laporan PDF**: docs/laporan_uts.pdf
+- **Video YouTube**: https://youtu.be/Ab5m2p-5NiI
+- **Laporan PDF**: docs/JURNAL_UTS_REYNA NOERNAILA_301240033.pdf
 
 ---
 
